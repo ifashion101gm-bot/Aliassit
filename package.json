@@ -1,0 +1,17 @@
+{
+  "name": "aliassit-trade-dashboard",
+  "version": "1.0.0",
+  "description": "Optimized browser-based trade system dashboard with risk-aware order sizing and portfolio analytics.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/validate-static-assets.js"
+  },
+  "keywords": [
+    "trading",
+    "dashboard",
+    "risk-management"
+  ],
+  "author": "",
+  "license": "MIT"
+}
