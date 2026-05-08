@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Risk-aware trading dashboard with watchlist analytics, portfolio health, and optimized order sizing."
+    />
+    <title>Aliassit Trade System Dashboard</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Dashboard navigation">
+        <a class="brand" href="#overview" aria-label="Aliassit dashboard home">
+          <span class="brand-mark">A</span>
+          <span>Aliassit TradeOps</span>
+        </a>
+        <div class="nav-actions">
+          <a href="#watchlist">Watchlist</a>
+          <a href="#risk">Risk</a>
+          <a href="#trade-cycle">Cycle</a>
+          <a href="#orders">Orders</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid" id="overview">
+        <div>
+          <p class="eyebrow">Optimized trade command center</p>
+          <h1>Monitor markets, size trades, and protect capital from one dashboard.</h1>
+          <p class="hero-copy">
+            The dashboard combines portfolio exposure, signal quality, and risk controls so every order is
+            checked before it reaches execution.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#orders">Plan a trade</a>
+            <a class="button secondary" href="#risk">Review risk</a>
+          </div>
+        </div>
+        <aside class="status-card" aria-label="System health summary">
+          <div>
+            <span class="status-dot"></span>
+            <span>System online</span>
+          </div>
+          <strong id="healthScore">--</strong>
+          <small>Composite health score</small>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="metric-grid" aria-label="Portfolio metrics">
+        <article class="metric-card">
+          <span>Portfolio Value</span>
+          <strong id="portfolioValue">--</strong>
+          <small id="portfolioChange">--</small>
+        </article>
+        <article class="metric-card">
+          <span>Open Risk</span>
+          <strong id="openRisk">--</strong>
+          <small>Across active positions</small>
+        </article>
+        <article class="metric-card">
+          <span>Win Rate</span>
+          <strong id="winRate">--</strong>
+          <small>Last 30 closed trades</small>
+        </article>
+        <article class="metric-card">
+          <span>Cash Buffer</span>
+          <strong id="cashBuffer">--</strong>
+          <small>Available liquidity</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel" id="watchlist">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Market radar</p>
+              <h2>Watchlist opportunities</h2>
+            </div>
+            <span class="badge">Ranked by signal</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Symbol</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Trend</th>
+                  <th scope="col">Signal</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel" id="risk">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Risk controls</p>
+              <h2>Portfolio guardrails</h2>
+            </div>
+          </div>
+          <div id="riskAlerts" class="alert-stack" aria-live="polite"></div>
+          <dl class="risk-list">
+            <div>
+              <dt>Max risk / trade</dt>
+              <dd id="riskPerTrade">--</dd>
+            </div>
+            <div>
+              <dt>Max sector exposure</dt>
+              <dd id="sectorExposure">--</dd>
+            </div>
+            <div>
+              <dt>Daily loss stop</dt>
+              <dd id="dailyStop">--</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="panel cycle-panel" id="trade-cycle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Trade cycle module</p>
+            <h2>Continuous execution workflow</h2>
+          </div>
+          <span class="badge" id="cycleStatus">Ready</span>
+        </div>
+        <div class="cycle-grid">
+          <article class="cycle-current">
+            <span>Active stage</span>
+            <strong id="cycleStage">--</strong>
+            <p id="cycleSummary">--</p>
+            <small id="cycleNext">Next: --</small>
+          </article>
+          <ol class="cycle-history" id="cycleHistory" aria-live="polite"></ol>
+        </div>
+      </section>
+
+      <section class="panel order-panel" id="orders">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Order optimizer</p>
+            <h2>Risk-based position sizing</h2>
+          </div>
+          <span class="badge">Pre-trade check</span>
+        </div>
+        <form id="orderForm" class="order-form">
+          <label>
+            Symbol
+            <select name="symbol" id="symbolSelect"></select>
+          </label>
+          <label>
+            Entry price
+            <input name="entry" type="number" min="0" step="0.01" value="186.30" required />
+          </label>
+          <label>
+            Stop price
+            <input name="stop" type="number" min="0" step="0.01" value="181.50" required />
+          </label>
+          <label>
+            Risk %
+            <input name="riskPercent" type="number" min="0.1" max="5" step="0.1" value="1" required />
+          </label>
+          <button class="button primary" type="submit">Optimize order</button>
+        </form>
+        <div class="order-result" id="orderResult" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Demo analytics only. Validate market data and suitability before placing real trades.</p>
+    </footer>
+  </body>
+</html>
