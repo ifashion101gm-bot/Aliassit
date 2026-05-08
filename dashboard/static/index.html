@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aliassit Exchange Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Live exchange monitor</p>
+          <h1>Dashboard connection and sync condition</h1>
+          <p class="lead">
+            Tracks Binance and MEXC public REST connectivity, API shape, clock sync, and market-symbol availability.
+          </p>
+        </div>
+        <div class="controls">
+          <label for="symbol">Tracked symbol</label>
+          <div class="control-row">
+            <input id="symbol" value="BTCUSDT" autocomplete="off" />
+            <button id="refresh" type="button">Refresh</button>
+          </div>
+          <p id="updated" class="muted">Waiting for first check…</p>
+        </div>
+      </section>
+
+      <section id="summary" class="summary summary-unknown">
+        <div>
+          <span class="label">Overall condition</span>
+          <strong id="overall">Checking…</strong>
+        </div>
+        <div>
+          <span class="label">Connection</span>
+          <strong id="connection-summary">—</strong>
+        </div>
+        <div>
+          <span class="label">Sync</span>
+          <strong id="sync-summary">—</strong>
+        </div>
+        <div>
+          <span class="label">Max clock skew</span>
+          <strong id="clock-skew">—</strong>
+        </div>
+      </section>
+
+      <section id="exchange-grid" class="grid" aria-live="polite"></section>
+    </main>
+    <script src="/static/dashboard.js"></script>
+  </body>
+</html>
